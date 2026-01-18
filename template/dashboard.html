@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study-Gotchi | Dashboard</title>
+    <link rel="stylesheet" href="/styles/style.css">
+  </head>
+  <body>
+    
+    <div id="app-screen">
+      <div
+        class="sidebar-arrow"
+        onmouseenter="openMenu()"
+        onmouseleave="scheduleClose()"
+      >
+        ◀
+      </div>
+
+      <div
+        id="sidebar"
+        class="sidebar"
+        onmouseenter="keepOpen()"
+        onmouseleave="scheduleClose()"
+      >
+        <div class="sidebar-header">
+  <span>💰 Coins: <span id="coin-display">50</span></span>
+
+  <div class="profile-container">
+    <div 
+      class="profile-icon" 
+      onclick="document.getElementById('pop-menu').classList.toggle('show')"
+      style="cursor: pointer;"
+    >
+      👤
+    </div>
+
+    <div id="pop-menu" class="profile-popup">
+      <div
+        style="
+          text-align: center;
+          font-weight: bold;
+          color: var(--primary-dark);
+          margin-bottom: 10px;
+        "
+      >
+        My Profile
+      </div>
+
+      <span class="profile-label">Username:</span>
+      <input
+        id="profile-user"
+        class="profile-value"
+        value="Student"
+        disabled
+      />
+
+      <span class="profile-label">Email:</span>
+      <input
+        id="profile-email"
+        class="profile-value"
+        value="student@study.com"
+        disabled
+      />
+
+      <span class="profile-label">Password:</span>
+      <input
+        id="profile-password"
+        class="profile-value"
+        type="password"
+        value="********"
+        disabled
+      />
+
+      <div id="new-password-wrap" style="display:none;">
+        <span class="profile-label">New Password:</span>
+        <input
+          id="profile-pass-new"
+          class="profile-value"
+          type="password"
+          placeholder="New password (optional)"
+        />
+
+        <span class="profile-label">Confirm Password:</span>
+        <input
+          id="profile-pass-new2"
+          class="profile-value"
+          type="password"
+          placeholder="Confirm new password"
+        />
+      </div>
+
+      <div
+        id="profile-error"
+        style="color: #e74c3c; font-size: 12px; margin-top: 6px; display: none;"
+      ></div>
+
+      <button
+        id="edit-save-btn"
+        class="cute-btn"
+        style="margin-top: 10px; background: var(--primary); font-size: 12px;"
+        onclick="toggleEditSaveProfile()"
+      >
+        ✏️ Edit
+      </button>
+
+      <button
+        class="logout-btn"
+        style="margin-top: 5px; padding: 8px; font-size: 12px"
+        onclick="logout()"
+      >
+        🚪 Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+        <button class="accordion-btn" onclick="openSection('chat-sec')">
+          💬 Chat with Pet <span>▼</span>
+        </button>
+        <div id="chat-sec" class="accordion-content">
+          <div class="content-pad">
+            <div id="chat-history" class="chat-history">
+              <div class="chat-bubble chat-pet">
+                Hi bestie! How can I help you study today?
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input
+                id="chat-input"
+                class="mini-input"
+                style="flex: 1; margin: 0"
+                placeholder="Say something..."
+              />
+              <button
+                class="cute-btn"
+                style="width: auto; margin: 0; padding: 8px 15px"
+                onclick="sendMessage()"
+              >
+                ➤
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="accordion-btn" onclick="openSection('ai-quest')">
+          🤖 AI Daily Quest <span>▼</span>
+        </button>
+        <div id="ai-quest" class="accordion-content">
+          <div class="content-pad">
+            <div id="ai-start-view">
+              <div id="ai-quest-list">
+              </div>
+              <p style="font-size: 12px; color: var(--text-secondary)">
+                Earn coins from qu
+              </p>
+              <button
+                class="cute-btn"
+                style="background: #2d3436"
+                onclick="generateAIQuest()"
+              >
+                Generate Quest
+              </button>
+            </div>
+            <div
+              id="ai-loading-view"
+              class="hidden"
+              style="text-align: center; color: var(--primary)"
+            >
+              [AI] Generating...
+            </div>
+            <div id="ai-challenge-view" class="hidden">
+              <div
+                style="
+                  background: #2d3436;
+                  color: #00ff00;
+                  padding: 10px;
+                  border-radius: 10px;
+                  font-family: monospace;
+                  margin-bottom: 10px;
+                "
+              >
+                <strong>[MISSION]</strong><br /><span
+                  id="ai-prompt-text"
+                ></span>
+              </div>
+              <input
+                id="ai-answer-input"
+                placeholder="Answer..."
+                class="mini-input"
+              />
+              <button
+                class="cute-btn"
+                style="margin-top: 5px; background: #00b894"
+                onclick="submitAIQuest()"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+
+<button class="accordion-btn" onclick="openSection('todo')">
+  📝 To-Do List <span>▼</span>
+</button>
+
+<div id="todo" class="accordion-content">
+  <div class="content-pad">
+    <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center;">
+      <input 
+        type="text" 
+        id="new-task" 
+        class="mini-input" 
+        style="flex: 1;" 
+        placeholder="Add task..."
+      >
+
+      <button 
+        class="todo-circle-btn todo-add-btn" 
+        onclick="addTask()">
+        +
+      </button>
+
+      <button 
+        class="todo-circle-btn todo-refresh-btn" 
+        onclick="clearCompleted()" 
+        title="Clear Done Tasks">
+        🔄
+      </button>
+    </div>
+
+    <ul id="task-list" style="list-style: none; padding: 0;"></ul>
+  </div>
+</div>
+
+<button class="accordion-btn" onclick="openSection('timer-sec')">⏱️ Focus Timer <span>▼</span></button>
+<div id="timer-sec" class="accordion-content">
+  <div class="content-pad" style="text-align: center;">
+    
+    <h1 id="timer-display" style="font-size: 56px; font-family: monospace; font-weight: bold; margin: 15px 0;">25:00</h1>
+    
+    <div style="margin-bottom: 20px;">
+      <label style="font-size: 13px; color: #636e72;">Set Minutes:</label><br>
+      <input type="number" id="timer-input" placeholder="25" oninput="focusManualTimerUpdate()" style="width: 100px; text-align: center; padding: 8px; border-radius: 8px; border: 2px solid #dfe6e9;">
+    </div>
+    
+    <div style="display: flex; gap: 10px; justify-content: center;">
+      <button id="timer-play-btn" class="cute-btn" onclick="focusToggleTimer()()" style="background: #00b894; color: white; flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer;">▶ Start</button>
+      <button onclick="focusResetTimer()" class="cute-btn" style="background: #ff7675; color: white; flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer;">🔄 Reset</button>
+      <button onclick="focusEnterMode()" class="cute-btn" style="background: #0984e3; color: white; flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer;">🚀 Focus</button>
+    </div>
+  </div>
+</div>
+
+<div id="focus-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.98); z-index: 999999; flex-direction: column; justify-content: center; align-items: center; color: white;">
+    <h1 id="focus-big-timer" style="font-size: 120px; font-family: monospace; color: #00b894; margin: 0;">25:00</h1>
+    <p style="letter-spacing: 5px; color: #b2bec3;">DEEP FOCUS MODE</p>
+    <button onclick="focusExitMode()" style="margin-top: 40px; background: #d63031; color: white; padding: 20px 50px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; font-size: 18px;">⚠️ STOP & EXIT</button>
+</div>
+
+        <button class="accordion-btn" onclick="openSection('flash-sec')">
+          🗂️ Flashcards <span>▼</span>
+        </button>
+        <div id="flash-sec" class="accordion-content">
+          <div class="content-pad">
+            <button id="import-txt-btn" class="cute-btn" style="background:#6c5ce7;">
+              📂 Import Text File (.txt)
+            </button>
+
+            <input
+              type="file"
+              id="file-input"
+              accept=".txt"
+              style="display: none"
+              onchange="handleFileUpload(this)"
+            />
+
+            <div id="creator-ui">
+              <div class="creator-inputs">
+                <input
+                  id="input-front"
+                  class="mini-input"
+                  placeholder="Front (e.g. Apple)"
+                />
+                <input
+                  id="input-back"
+                  class="mini-input"
+                  placeholder="Back (e.g. Red)"
+                />
+              </div>
+              <button class="cute-btn" onclick="addCard()">+ Add Card</button>
+              <div
+                style="
+                  font-size: 11px;
+                  font-weight: bold;
+                  color: var(--text-secondary);
+                  margin: 5px 0 2px;
+                "
+              >
+                SAVED CARDS:
+              </div>
+              <div id="deck-preview" class="deck-preview">
+                <div
+                  style="
+                    text-align: center;
+                    color: var(--text-secondary);
+                    font-size: 12px;
+                    padding: 10px;
+                  "
+                >
+                  No cards yet.
+                </div>
+              </div>
+              <button
+                id="start-study-btn"
+                class="cute-btn"
+                style="background: #a29bfe"
+                onclick="modeStudy()"
+              >
+                Start Studying ▶
+              </button>
+            </div>
+            <div id="study-ui" class="hidden">
+              <div class="scene">
+                <div class="card" onclick="this.classList.toggle('is-flipped')">
+                  <div id="card-front" class="card-face card-front">Front</div>
+                  <div id="card-back" class="card-face card-back">Back</div>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <button
+                  class="cute-btn"
+                  style="padding: 5px 10px; width: auto"
+                  onclick="prevCard()"
+                >
+                  ⬅</button
+                ><span
+                  id="study-count"
+                  style="font-size: 12px; font-weight: bold; color: var(--text)"
+                  >1/1</span
+                ><button
+                  class="cute-btn"
+                  style="padding: 5px 10px; width: auto"
+                  onclick="nextCard()"
+                >
+                  ➡
+                </button>
+              </div>
+              <button
+                style="
+                  margin-top: 10px;
+                  width: 100%;
+                  color: var(--text-secondary);
+                  background: none;
+                  font-size: 12px;
+                  text-decoration: underline;
+                "
+                onclick="backToCreator()"
+              >
+                Back to Editor
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="accordion-btn" onclick="openSection('quiz-sec')">
+          Quiz Maker <span>▼</span>
+        </button>
+        <div id="quiz-sec" class="accordion-content">
+          <div class="content-pad">
+            <p
+              style="
+                font-size: 12px;
+                color: var(--text-secondary);
+                margin-top: 0;
+              "
+            >
+              Generate a quiz from your flashcards!
+            </p>
+            <button
+              class="cute-btn"
+              style="background: #54a0ff"
+              onclick="modeQuiz()"
+            >
+              Start Quiz
+            </button>
+            <div id="quiz-ui" class="hidden" style="margin-top: 15px">
+              <div
+                id="quiz-question"
+                class="quiz-question-box"
+                style="
+                  background: var(--card-bg);
+                  color: var(--text);
+                  font-weight: bold;
+                  padding: 10px;
+                  border-radius: 10px;
+                  margin-bottom: 10px;
+                  text-align: center;
+                "
+              >
+                Q?
+              </div>
+              <div id="quiz-options" class="shop-grid"></div>
+              <div
+                id="quiz-feedback"
+                style="
+                  text-align: center;
+                  margin-top: 5px;
+                  font-weight: bold;
+                  height: 20px;
+                  color: var(--text);
+                "
+              ></div>
+              <button
+                style="
+                  margin-top: 10px;
+                  width: 100%;
+                  color: var(--text-secondary);
+                  background: none;
+                  font-size: 12px;
+                  text-decoration: underline;
+                "
+                onclick="backToCreator()"
+              >
+                Stop Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="accordion-btn" onclick="openSection('shop')">
+    🛍️ Item Shop <span>▼</span>
+</button>
+
+<div id="shop" class="accordion-content">
+    <div class="content-pad">
+        <div class="shop-grid">
+
+            <div class="shop-card" onclick="buy('hunger', 10, 5)">
+                <div class="shop-icon">🍎</div>
+                <div class="shop-info">
+                    <div class="shop-name">Apple</div>
+                    <div class="shop-stat">+10 Hunger</div>
+                </div>
+                <div class="shop-price">5💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('hunger', 30, 20)">
+                <div class="shop-icon">🍔</div>
+                <div class="shop-info">
+                    <div class="shop-name">Burger</div>
+                    <div class="shop-stat">+30 Hunger</div>
+                </div>
+                <div class="shop-price">20💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('hydration', 15, 5)">
+                <div class="shop-icon">🥤</div>
+                <div class="shop-info">
+                    <div class="shop-name">Water</div>
+                    <div class="shop-stat">+15 Hydro</div>
+                </div>
+                <div class="shop-price">5💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('hydration', 35, 15)">
+                <div class="shop-icon">🧋</div>
+                <div class="shop-info">
+                    <div class="shop-name">Boba</div>
+                    <div class="shop-stat">+35 Hydro</div>
+                </div>
+                <div class="shop-price">15💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('health', 15, 10)">
+                <div class="shop-icon">🩹</div>
+                <div class="shop-info">
+                    <div class="shop-name">Bandage</div>
+                    <div class="shop-stat">+15 Health</div>
+                </div>
+                <div class="shop-price">10💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('health', 50, 40)">
+                <div class="shop-icon">💊</div>
+                <div class="shop-info">
+                    <div class="shop-name">Potion</div>
+                    <div class="shop-stat">+50 Health</div>
+                </div>
+                <div class="shop-price">40💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('happiness', 15, 10)">
+                <div class="shop-icon">🧶</div>
+                <div class="shop-info">
+                    <div class="shop-name">Yarn</div>
+                    <div class="shop-stat">+15 Happy</div>
+                </div>
+                <div class="shop-price">10💰</div>
+            </div>
+
+            <div class="shop-card" onclick="buy('happiness', 40, 30)">
+                <div class="shop-icon">🎮</div>
+                <div class="shop-info">
+                    <div class="shop-name">Console</div>
+                    <div class="shop-stat">+40 Happy</div>
+                </div>
+                <div class="shop-price">30💰</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+        <button class="accordion-btn" onclick="openSection('settings-sec')">
+          ⚙️ Settings <span>▼</span>
+        </button>
+        <div id="settings-sec" class="accordion-content">
+          <div class="content-pad">
+            <div class="setting-row">
+              <span>🌙 Dark Mode</span>
+              <input
+                type="checkbox"
+                onchange="toggleDarkMode()"
+                style="width: auto; margin: 0"
+              />
+            </div>
+            <div class="setting-row">
+              <span>🔊 Sound</span>
+              <input type="checkbox" checked style="width: auto; margin: 0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-display">
+        <div class="bubble" id="pet-msg">"Hi, I'm Kat! Ready to study?</div>
+        <img 
+          id="pet-img" 
+          src="assets/cat-static-light.png" 
+          alt="Pet Cat" 
+          onclick="pokePet()"
+      >
+        <div class="stats-container">
+          <div class="stat-row">
+            <div class="stat-label">
+              <img src="assets/hunger.ico" class="stat-icon"/> Hunger
+            </div>
+              <div class="bar-bg">
+              <div
+                id="bar-hunger"
+                class="bar-fill fill-hunger"
+                style="width: 75%"
+              ></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">
+              <img src="assets/drink.ico" class="stat-icon"/> Thirst
+            </div>
+              <div class="bar-bg">
+              <div
+                id="bar-hydro"
+                class="bar-fill fill-hydro"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">
+              <img src="assets/health-care.ico" class="stat-icon"/> Health 
+            </div>
+              <div class="bar-bg">
+              <div
+                id="bar-health"
+                class="bar-fill fill-health"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">
+              <img src="assets/face.ico" class="stat-icon"/> Happy
+            </div>
+              <div class="bar-bg">
+              <div
+                id="bar-happy"
+                class="bar-fill fill-happy"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<script src="/scripts/script.js"></script>
+<script src="/scripts/firebase_sync.js"></script>
+<script src="/scripts/pet_sync.js"></script>
+<script src="/scripts/todo_sync.js"></script>
+<script src="/scripts/logout_fix.js"></script>
+<script src="/scripts/profile_edit.js"></script>
+<script src="/scripts/pet.js"></script>
+<script src="/scripts/flashcards_sync.js"></script>
+<script src="/scripts/flashcards_study_modal.js"></script>
+<script src="/scripts/focus_timer.js"></script>
+<script src="/scripts/daily_quests.js"></script>
+<script src="/scripts/pet_chat_ai.js"></script>
+<script src="/scripts/sidebar_hover_fix.js"></script>
+
+
+
+</body> 
+</html>
+  </body>
+  <audio
+    id="sfx-eat"
+    src="https://www.soundjay.com/misc/sounds/apple-munch-01.mp3"
+  ></audio>
+  <audio
+    id="sfx-coin"
+    src="https://www.soundjay.com/misc/sounds/coins-in-hand-2.mp3"
+  ></audio>
+  <audio
+    id="sfx-click"
+    src="https://www.soundjay.com/button/sounds/button-3.mp3"
+  ></audio>
+</html>

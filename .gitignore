@@ -1,0 +1,6 @@
+.env
+serviceAccountKey.json
+*.key
+*.pem
+node_modules/
+__pycache__/

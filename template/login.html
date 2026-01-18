@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study-Gotchi | Login</title>
+    <link rel="stylesheet" href="/styles/style.css" />
+    <script src="/scripts/script_auth.js"></script>
+  </head>
+  <body>
+    <div class="screen-container">
+      <div class="auth-card">
+        <h1 style="color: var(--primary-dark)">😸 StudyWithKat</h1>
+        <p
+          style="
+            color: var(--text);
+            font-family: &quot;Fredoka&quot;, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.4;
+          "
+        >
+          Welcome back!
+        </p>
+
+        <!-- Require email for the firebase -->
+        <input type="email" id="email-input" placeholder="Email Address" />
+        <input type="password" id="pass-input" placeholder="Password" />
+
+        <div
+          id="auth-error"
+          style="
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+          "
+        ></div>
+
+        <button
+          class="cute-btn"
+          style="width: 100%; margin-top: 15px"
+          onclick="login()"
+        >
+          Login
+        </button>
+
+        <div class="toggle-link" onclick="goTo('signup.html')">
+          Create Account
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
